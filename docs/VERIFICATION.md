@@ -26,7 +26,7 @@
 | 打包静态校验 | 版本、技能一致性、preset 配置、归档内容、哈希等 | **17/17 通过** | `node scripts/verify-agent-package.mjs` |
 | 隔离 DSH 安装与组合 | 非 Web profile 安装 + Web 模板 profile 共存、`--dump-config` | **22/22 通过** | `node scripts/verify-agent-package.mjs --isolated`；隔离 `DSH_HOME`，未触碰真实 `desktop` profile |
 | 随包 CLI 自检 | 离线 `--selftest` / 独立解压运行 | 8/8 通过 | 不调用模型、不联网 |
-| GitHub Release 安装 | 从 Release 资产在隔离 profile 安装并生成组合配置 | 发布后补测，见 §6 | — |
+| GitHub Release 安装 | 从 Release 资产在隔离 profile 安装并生成组合配置 | **通过**（2026-12-15 21:26 发布后实测，见 §6） | 直接使用 Release tgz URL 安装成功，`--dump-config` 1444 行 |
 
 ## 3. 修复并回归的缺陷
 
@@ -58,8 +58,9 @@
 
 ## 6. 发布后验证（GitHub Release）
 
-- 待发布完成后补记：从 Release 资产在隔离 `DSH_HOME` 的 profile 中安装，确认预设进入组合配置、技能目录可解析；同时记录当日复核时间。
-- 校验和以 Release 页附带的 `SHA256SUMS.txt` 为准；若文件被重新打包，本文与校验和会同步更新。
+- **发布**：2026-12-15 21:26（Asia/Shanghai）发布 `v1.0.0`，标签指向提交 `36c2e5fc347940991dae6376d49337e7c6fb6aaa`；资产为 `us-travel-team-dsh-agent-1.0.0.tgz`（72,283 B）、`us-travel-team-skill-1.0.0.zip`（70,823 B）、`SHA256SUMS.txt`（198 B）。Release 页：<https://github.com/YXpy86/us-travel-team-dsh-agent/releases/tag/v1.0.0>。
+- **隔离安装实测**（2026-12-15 21:26–21:27）：在全新的隔离 `DSH_HOME`（`.build/release-test/home`，不使用真实 `C:\Users\20279\.dsh`）中执行 `dsh --profile rel-check --from-default-profile web --dump-config`，再执行 `dsh plugin --profile rel-check add "https://github.com/YXpy86/us-travel-team-dsh-agent/releases/download/v1.0.0/us-travel-team-dsh-agent-1.0.0.tgz"`。结果：pnpm 从该 URL 成功下载并添加 `@us-travel-team/dsh-agent 1.0.0`；profile 的 `bundles` 为 `@deepseek-ai/dsh-base`、`@deepseek-ai/dsh-web-app`、`@us-travel-team/dsh-agent`；安装目录含 `cordis.patch.yml`、`skills/us-travel-team/SKILL.md`、`LICENSE`、`README.md`；`--dump-config` 退出码 0、1444 行，包含 `preset-us-travel-team`、`name: 美国旅行团专家团`、`order: 50`、`providerName: us-travel-team` 与 `bundledSkillDir`。真实 `desktop` profile 未被触碰。
+- 校验和以 Release 页附带的 `SHA256SUMS.txt` 为准；若文件被重新打包，本文与校验和会同步更新。GitHub API 读取 Release 资产大小与本地一致；未通过 `raw.githubusercontent.com` 单独下载（本机网络对部分 GitHub 端点不稳定），但 Release URL 的 tgz 下载已由上述 pnpm 安装实测覆盖。
 
 ## 7. 许可与声明
 

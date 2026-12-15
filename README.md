@@ -126,6 +126,7 @@ node scripts/travel-team.mjs --emergency "在洛杉矶餐厅想点麻婆豆腐�
 
 - 完整验收摘要见 [docs/VERIFICATION.md](https://github.com/YXpy86/us-travel-team-dsh-agent/blob/main/docs/VERIFICATION.md)。
 - 发布包提供 `SHA256SUMS.txt`，与 Release 资产放在一起；下载后请校验。
+- 2026-12-15 发布后已在隔离 `DSH_HOME` 中实测：按上文第 2 步从 Release URL 安装成功（pnpm 下载并写入 `@us-travel-team/dsh-agent 1.0.0`），`--dump-config` 含本预设，且在 web 组合中与 `standard` 共存；未触碰真实 `desktop` profile。
 - 本版本在冻结前通过了 25 例全量端到端矩阵（25/25）与 6 项协议/健壮性检查；针对用户反馈新增「口语化被抢」场景及预算口径一致性加强后，完成定向 6 例回归与独立探针验证（详见验证文档中的范围说明）。修复后未重新执行全量 26 例，本文档不把定向回归表述为全量重跑。
 
 ## 限制与免责声明
