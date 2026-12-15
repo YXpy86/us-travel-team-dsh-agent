@@ -1,0 +1,18 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.build/
+*.log
+*.tgz
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
