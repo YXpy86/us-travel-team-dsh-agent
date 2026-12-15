@@ -1,0 +1,38 @@
+{
+  "name": "@us-travel-team/dsh-agent",
+  "version": "1.0.0",
+  "description": "美国旅行团专家团 — DeepSeek Harness agent preset bundle：总指挥 + 8 个旅行专项子代理，含随包技能、实时检索与应急指引。",
+  "type": "module",
+  "license": "MIT",
+  "author": "YXpy86",
+  "homepage": "https://github.com/YXpy86/us-travel-team-dsh-agent#readme",
+  "bugs": {
+    "url": "https://github.com/YXpy86/us-travel-team-dsh-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YXpy86/us-travel-team-dsh-agent.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-preset",
+    "travel",
+    "us-travel"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
